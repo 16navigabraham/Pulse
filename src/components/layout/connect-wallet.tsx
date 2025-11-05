@@ -9,7 +9,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
-import { useAccount, useConnect, useDisconnect, useEnsName } from "wagmi";
+import { useAccount, useDisconnect, useEnsName } from "wagmi";
 import { LogOut, UserCircle } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
@@ -21,11 +21,21 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { WalletOptions } from "./wallet-options";
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
 
 export function ConnectWallet() {
   const { disconnect } = useDisconnect();
   const { address, isConnected, connector } = useAccount();
   const { data: ensName } = useEnsName({ address });
+  const router = useRouter();
+
+  useEffect(() => {
+    if (isConnected) {
+      router.push("/dashboard");
+    }
+  }, [isConnected, router]);
+
 
   if (isConnected && address) {
     const truncatedAddress = `${address.slice(0, 6)}...${address.slice(-4)}`;

@@ -1,7 +1,5 @@
 import { ConnectWallet } from "@/components/layout/connect-wallet";
-import { Button } from "@/components/ui/button";
 import { Activity } from "lucide-react";
-import Link from "next/link";
 
 export default function LandingPage() {
   return (
@@ -13,9 +11,6 @@ export default function LandingPage() {
             Portfolio Pulse
           </h1>
         </div>
-        <Button asChild>
-          <Link href="/dashboard">Go to Dashboard</Link>
-        </Button>
       </header>
       <main className="flex-1 flex flex-col items-center justify-center text-center p-4">
         <div className="max-w-2xl">
