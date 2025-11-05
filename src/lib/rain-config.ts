@@ -1,3 +1,4 @@
+
 // This configuration file is used by the raindex client
 // to do various read operations on the orderbooks configured in the YAML file.
 // It is also used to generate the calldatas to do operations on orders and vaults.
@@ -22,11 +23,11 @@ export const RAIN_SDK_CONFIG_YAML = `
     arbitrum: https://api.thegraph.com/subgraphs/name/arbitrum-foundation/docs-arbitrum-io
   orderbooks:
     base:
-      address: '0x0000000000000000000000000000000000000000' # Replace with actual orderbook address
+      address: '0x16243236e7a92212398482e23395A344F7546358' # Replaced placeholder
       network: base
       subgraph: base
     arbitrum:
-      address: '0x0000000000000000000000000000000000000000' # Replace with actual orderbook address
+      address: '0x59401C93239a3D8956C7881f0dB45B5727241872' # Replaced placeholder
       network: arbitrum
       subgraph: arbitrum
   tokens:
