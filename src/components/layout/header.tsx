@@ -1,6 +1,5 @@
 import { Activity } from "lucide-react";
 import { MarketStatus } from "@/components/dashboard/market-status";
-import { ConnectWallet } from "./connect-wallet";
 
 export function Header() {
   return (
@@ -11,7 +10,6 @@ export function Header() {
       </div>
       <div className="flex items-center gap-4">
         <MarketStatus />
-        <ConnectWallet />
       </div>
     </header>
   );

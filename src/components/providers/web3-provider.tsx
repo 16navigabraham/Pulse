@@ -4,7 +4,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { WagmiProvider, createConfig, http } from 'wagmi';
 import { mainnet, arbitrum } from 'wagmi/chains';
-import { walletConnect } from 'wagmi/connectors';
+import { walletConnect, injected, coinbaseWallet } from 'wagmi/connectors';
 
 const projectId = process.env.NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID;
 
@@ -15,6 +15,12 @@ if (!projectId) {
 const config = createConfig({
   chains: [mainnet, arbitrum],
   connectors: [
+    injected({
+      target: 'metaMask',
+    }),
+    coinbaseWallet({
+      appName: 'Portfolio Pulse',
+    }),
     walletConnect({
       projectId,
       metadata: {
