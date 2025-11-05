@@ -12,9 +12,17 @@ import { Button } from "@/components/ui/button";
 import { useAccount, useConnect, useDisconnect, useEnsName } from "wagmi";
 import { LogOut, UserCircle } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { WalletOptions } from "./wallet-options";
 
 export function ConnectWallet() {
-  const { connect, connectors, error } = useConnect();
   const { disconnect } = useDisconnect();
   const { address, isConnected, connector } = useAccount();
   const { data: ensName } = useEnsName({ address });
@@ -26,7 +34,9 @@ export function ConnectWallet() {
         <DropdownMenuTrigger asChild>
           <Button variant="outline">
             <Avatar className="mr-2 h-6 w-6">
-              <AvatarImage src={ensName ? `https://ens.avatar.io/a/${ensName}` : ''} />
+              <AvatarImage
+                src={ensName ? `https://ens.avatar.io/a/${ensName}` : ""}
+              />
               <AvatarFallback>
                 <UserCircle />
               </AvatarFallback>
@@ -47,23 +57,19 @@ export function ConnectWallet() {
   }
 
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
+    <Dialog>
+      <DialogTrigger asChild>
         <Button>Connect Wallet</Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end">
-        <DropdownMenuLabel>Select a wallet</DropdownMenuLabel>
-        <DropdownMenuSeparator />
-        {connectors.map((connector) => (
-          <DropdownMenuItem
-            key={connector.uid}
-            onClick={() => connect({ connector })}
-          >
-            {connector.name}
-          </DropdownMenuItem>
-        ))}
-         {error && <DropdownMenuItem disabled>{error.message}</DropdownMenuItem>}
-      </DropdownMenuContent>
-    </DropdownMenu>
+      </DialogTrigger>
+      <DialogContent className="sm:max-w-[425px]">
+        <DialogHeader>
+          <DialogTitle>Connect a wallet</DialogTitle>
+          <DialogDescription>
+            Choose a wallet to connect to your account.
+          </DialogDescription>
+        </DialogHeader>
+        <WalletOptions />
+      </DialogContent>
+    </Dialog>
   );
 }
