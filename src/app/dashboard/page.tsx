@@ -24,6 +24,9 @@ export default function DashboardPage() {
           </div>
         </div>
       </main>
+      <footer className="p-4 text-center text-sm text-muted-foreground">
+        powered by Raindex
+      </footer>
     </div>
   );
 }
