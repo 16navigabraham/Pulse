@@ -1,3 +1,40 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "1",
+      "description": "Apple token logo",
+      "imageUrl": "https://images.unsplash.com/photo-1731321967733-87167dba4415?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxhcHBsZSUyMGZydWl0fGVufDB8fHx8MTc2MjI0MTAzM3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "apple fruit"
+    },
+    {
+      "id": "2",
+      "description": "Tesla token logo",
+      "imageUrl": "https://images.unsplash.com/photo-1639302610362-4c86747e8680?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxlbGVjdHJpYyUyMGNhcnxlbnwwfHx8fDE3NjIyNjAyMjN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "electric car"
+    },
+    {
+      "id": "3",
+      "description": "Bitcoin logo",
+      "imageUrl": "https://images.unsplash.com/photo-1624365168012-7ed139887755?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxnb2xkJTIwY29pbnxlbnwwfHx8fDE3NjIzNDA4Njd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "gold coin"
+    },
+    {
+      "id": "4",
+      "description": "Ethereum logo",
+      "imageUrl": "https://images.unsplash.com/photo-1711967152696-04e345763e3c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxjcnlzdGFsJTIwZGlhbW9uZHxlbnwwfHx8fDE3NjIzNDU4Mzh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "crystal diamond"
+    },
+    {
+      "id": "5",
+      "description": "Chainlink logo",
+      "imageUrl": "https://images.unsplash.com/photo-1634781325569-b69c31cfe2fe?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjaGFpbiUyMGxpbmt8ZW58MHx8fHwxNzYyMzEwMjEwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "chain link"
+    },
+    {
+      "id": "6",
+      "description": "USD Coin logo",
+      "imageUrl": "https://images.unsplash.com/photo-1633769572593-a59f3b471ebd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxkb2xsYXIlMjBzaWdufGVufDB8fHx8MTc2MjM0NTgzOHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dollar sign"
+    }
+  ]
 }
