@@ -18,30 +18,47 @@ import {
 } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { useRaindex } from "@/hooks/use-raindex";
 import { Skeleton } from "../ui/skeleton";
 import { getImage } from "@/lib/data";
-import { ActiveOrder } from "@/lib/types";
-import { useMemo } from "react";
+import { useMemo, useState, useEffect } from "react";
+
+const mockOrders = [
+    {
+        id: 'order-1',
+        symbol: 'ETH',
+        type: 'Buy',
+        amount: 1.5,
+        price: 3500,
+        image: getImage('4'),
+    },
+    {
+        id: 'order-2',
+        symbol: 'BTC',
+        type: 'Sell',
+        amount: 0.2,
+        price: 65000,
+        image: getImage('3'),
+    },
+     {
+        id: 'order-3',
+        symbol: 'AAPL',
+        type: 'Buy',
+        amount: 10,
+        price: 210,
+        image: getImage('1'),
+    }
+]
 
 export function ActiveOrders() {
-  const { orders, loading, error } = useRaindex();
+  const [loading, setLoading] = useState(true);
 
-  const activeOrdersData = useMemo(() => {
-    if (!orders) return [];
-    // The SDK gives us orders, but we might need to map them to fit the UI needs.
-    // For now, let's assume a simple mapping and add a 'type' for UI rendering.
-    // This part will likely need refinement based on real data structure.
-    return orders.map(order => ({
-      ...order,
-      type: Math.random() > 0.5 ? 'Buy' : 'Sell',
-      name: order.inputsList.items[0]?.token.name || 'Unknown',
-      symbol: order.inputsList.items[0]?.token.symbol || 'N/A',
-      image: getImage('5'), // Placeholder, ideally derived from token
-      amount: order.inputsList.items[0]?.balance.toFloat() || 0,
-      price: order.outputsList.items[0]?.balance.toFloat() || 0, // Simplified price logic
-    })) as ActiveOrder[];
-  }, [orders]);
+  useEffect(() => {
+    // Simulate loading
+    const timer = setTimeout(() => {
+      setLoading(false);
+    }, 1500);
+    return () => clearTimeout(timer);
+  }, []);
 
   const renderSkeleton = () => (
     Array.from({ length: 3 }).map((_, i) => (
@@ -88,14 +105,8 @@ export function ActiveOrders() {
           <TableBody>
             {loading ? (
               renderSkeleton()
-            ) : error ? (
-              <TableRow>
-                <TableCell colSpan={4} className="text-center text-destructive">
-                  Error loading orders: {error}
-                </TableCell>
-              </TableRow>
             ) : (
-              activeOrdersData.map((order) => (
+              mockOrders.map((order) => (
                 <TableRow key={order.id}>
                   <TableCell>
                     <div className="flex items-center gap-3">

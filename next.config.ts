@@ -30,12 +30,12 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-  // Replaced webpack config with turbo for wasm support
-  turbo: {
-    build: {
-      // Required for wasm support in next.js
+  webpack(config) {
+    config.experiments = {
+      ...config.experiments,
       asyncWebAssembly: true,
-    },
+    };
+    return config;
   },
 };
 

@@ -1,3 +1,4 @@
+
 "use client";
 
 import Image from "next/image";
@@ -10,12 +11,20 @@ import {
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
-import { useRaindex } from "@/hooks/use-raindex";
 import { Skeleton } from "../ui/skeleton";
-import { getImage, vaultsData as mockVaultsData } from "@/lib/data";
+import { vaultsData } from "@/lib/data";
+import { useEffect, useState } from "react";
 
 export function Vaults() {
-  const { vaults, loading, error } = useRaindex();
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    // Simulate loading
+    const timer = setTimeout(() => {
+      setLoading(false);
+    }, 1500);
+    return () => clearTimeout(timer);
+  }, []);
 
   const renderSkeleton = () => (
     Array.from({ length: 2 }).map((_, i) => (
@@ -55,10 +64,8 @@ export function Vaults() {
       <CardContent className="grid gap-6">
         {loading ? (
             renderSkeleton()
-        ) : error ? (
-            <p className="text-destructive text-center">Error loading vaults: {error}</p>
         ) : (
-        mockVaultsData.map((vault, index) => (
+        vaultsData.map((vault, index) => (
           <div key={vault.id}>
             <div className="grid grid-cols-2 md:grid-cols-4 items-center gap-4">
               <div className="flex items-center gap-4">
@@ -90,7 +97,7 @@ export function Vaults() {
                 <Button variant="secondary">Withdraw</Button>
               </div>
             </div>
-            {index < mockVaultsData.length - 1 && <Separator className="mt-6" />}
+            {index < vaultsData.length - 1 && <Separator className="mt-6" />}
           </div>
         )))}
       </CardContent>

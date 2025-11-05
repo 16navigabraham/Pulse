@@ -22,10 +22,18 @@ import { BaseIcon, ArbitrumIcon } from "@/components/icons";
 import { positionsData } from "@/lib/data";
 import { cn } from "@/lib/utils";
 import { Skeleton } from "@/components/ui/skeleton";
-import { useRaindex } from "@/hooks/use-raindex";
+import { useEffect, useState } from "react";
 
 export function Positions() {
-  const { vaults, loading, error } = useRaindex();
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    // Simulate loading
+    const timer = setTimeout(() => {
+      setLoading(false);
+    }, 1500);
+    return () => clearTimeout(timer);
+  }, []);
 
   const renderSkeleton = () => (
     Array.from({ length: 4 }).map((_, i) => (
@@ -80,12 +88,6 @@ export function Positions() {
           <TableBody>
             {loading ? (
               renderSkeleton()
-            ) : error ? (
-              <TableRow>
-                <TableCell colSpan={5} className="text-center text-destructive">
-                  Error loading positions: {error}
-                </TableCell>
-              </TableRow>
             ) : (
               positionsData.map((position) => (
                 <TableRow key={position.id}>
@@ -145,4 +147,3 @@ export function Positions() {
     </Card>
   );
 }
-
