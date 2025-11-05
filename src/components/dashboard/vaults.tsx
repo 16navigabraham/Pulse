@@ -1,4 +1,4 @@
-
+//src/components/dashboard/vaults.tsx
 "use client";
 
 import Image from "next/image";

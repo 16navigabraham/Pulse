@@ -1,3 +1,4 @@
+//src/app/dashboard/page.tsx
 import { Header } from "@/components/layout/header";
 import { PortfolioChart } from "@/components/dashboard/portfolio-chart";
 import { Positions } from "@/components/dashboard/positions";

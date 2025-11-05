@@ -1,3 +1,4 @@
+//src/components/dashboard/market-status.tsx
 "use client";
 
 import { useState, useEffect } from "react";
