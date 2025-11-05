@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 import {
   Card,
@@ -8,9 +10,42 @@ import {
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
-import { vaultsData } from "@/lib/data";
+import { useRaindex } from "@/hooks/use-raindex";
+import { Skeleton } from "../ui/skeleton";
+import { getImage, vaultsData as mockVaultsData } from "@/lib/data";
 
 export function Vaults() {
+  const { vaults, loading, error } = useRaindex();
+
+  const renderSkeleton = () => (
+    Array.from({ length: 2 }).map((_, i) => (
+        <div key={`skel-vault-${i}`}>
+            <div className="grid grid-cols-2 md:grid-cols-4 items-center gap-4">
+              <div className="flex items-center gap-4">
+                <Skeleton className="h-10 w-10 rounded-full" />
+                <div>
+                  <Skeleton className="h-5 w-32 mb-1" />
+                  <Skeleton className="h-4 w-24" />
+                </div>
+              </div>
+              <div className="text-left md:text-center">
+                <Skeleton className="h-4 w-12 mb-1" />
+                <Skeleton className="h-5 w-24" />
+              </div>
+              <div className="text-left md:text-center">
+                <Skeleton className="h-4 w-8 mb-1" />
+                <Skeleton className="h-5 w-16" />
+              </div>
+              <div className="flex gap-2 justify-end">
+                <Skeleton className="h-9 w-24" />
+                <Skeleton className="h-9 w-24" />
+              </div>
+            </div>
+            {i < 1 && <Separator className="mt-6" />}
+        </div>
+    ))
+  );
+
   return (
     <Card>
       <CardHeader>
@@ -18,7 +53,12 @@ export function Vaults() {
         <CardDescription>Your balances in Raindex vaults.</CardDescription>
       </CardHeader>
       <CardContent className="grid gap-6">
-        {vaultsData.map((vault, index) => (
+        {loading ? (
+            renderSkeleton()
+        ) : error ? (
+            <p className="text-destructive text-center">Error loading vaults: {error}</p>
+        ) : (
+        mockVaultsData.map((vault, index) => (
           <div key={vault.id}>
             <div className="grid grid-cols-2 md:grid-cols-4 items-center gap-4">
               <div className="flex items-center gap-4">
@@ -50,9 +90,9 @@ export function Vaults() {
                 <Button variant="secondary">Withdraw</Button>
               </div>
             </div>
-            {index < vaultsData.length - 1 && <Separator className="mt-6" />}
+            {index < mockVaultsData.length - 1 && <Separator className="mt-6" />}
           </div>
-        ))}
+        )))}
       </CardContent>
     </Card>
   );

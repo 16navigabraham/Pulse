@@ -1,7 +1,6 @@
 import type {
   PortfolioChartData,
   Position,
-  ActiveOrder,
   Vault,
   ImagePlaceholder,
 } from "@/lib/types";
@@ -79,37 +78,7 @@ export const positionsData: Position[] = [
   },
 ];
 
-export const activeOrdersData: ActiveOrder[] = [
-  {
-    id: "ord1",
-    name: "Chainlink",
-    symbol: "LINK",
-    image: getImage("5"),
-    type: "Buy",
-    amount: 200,
-    price: 13.5,
-  },
-  {
-    id: "ord2",
-    name: "Apple Inc.",
-    symbol: "AAPL",
-    image: getImage("1"),
-    type: "Sell",
-    amount: 10,
-    price: 215,
-  },
-  {
-    id: "ord3",
-    name: "Ethereum",
-    symbol: "ETH",
-    image: getImage("4"),
-    type: "Buy",
-    amount: 1,
-    price: 3400,
-  },
-];
-
-export const vaultsData: Vault[] = [
+export const vaultsData: Omit<Vault, keyof import('@rainlanguage/orderbook').RaindexVault> & {id: string}[] = [
   {
     id: "v1",
     name: "USDC Yield Vault",
@@ -127,3 +96,5 @@ export const vaultsData: Vault[] = [
     apy: 8.2,
   },
 ];
+
+export { getImage };
