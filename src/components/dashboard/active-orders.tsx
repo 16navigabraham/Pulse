@@ -1,3 +1,6 @@
+
+"use client";
+
 import Image from "next/image";
 import {
   Card,
@@ -18,6 +21,7 @@ import { Button } from "@/components/ui/button";
 import { activeOrdersData } from "@/lib/data";
 
 export function ActiveOrders() {
+
   return (
     <Card>
       <CardHeader>
@@ -40,7 +44,7 @@ export function ActiveOrders() {
                   <div className="flex items-center gap-3">
                     <Image
                       src={order.image.imageUrl}
-                      alt={`${order.name} logo`}
+                      alt={`${order.symbol} logo`}
                       width={32}
                       height={32}
                       className="rounded-full"

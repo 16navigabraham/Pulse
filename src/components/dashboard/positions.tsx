@@ -1,3 +1,6 @@
+
+"use client";
+
 import Image from "next/image";
 import {
   Card,
@@ -20,11 +23,14 @@ import { positionsData } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
 export function Positions() {
+
   return (
     <Card>
       <CardHeader>
         <CardTitle>Your Positions</CardTitle>
-        <CardDescription>Aggregated from Base and Arbitrum networks.</CardDescription>
+        <CardDescription>
+          Aggregated from Base and Arbitrum networks.
+        </CardDescription>
       </CardHeader>
       <CardContent>
         <Table>
@@ -52,7 +58,9 @@ export function Positions() {
                     />
                     <div>
                       <div className="font-medium">{position.symbol}</div>
-                      <div className="text-xs text-muted-foreground">{position.name}</div>
+                      <div className="text-xs text-muted-foreground">
+                        {position.name}
+                      </div>
                     </div>
                   </div>
                 </TableCell>
