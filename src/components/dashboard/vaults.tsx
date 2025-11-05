@@ -12,12 +12,19 @@ import {
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "../ui/skeleton";
-import { useRaindex } from "@/hooks/use-raindex";
+import { vaultsData, getImage } from "@/lib/data";
 import { useEffect, useState } from "react";
-import { getImage } from "@/lib/data";
 
 export function Vaults() {
-  const { vaults, loading, error } = useRaindex();
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    // Simulate loading
+    const timer = setTimeout(() => {
+      setLoading(false);
+    }, 1500);
+    return () => clearTimeout(timer);
+  }, []);
 
   const renderSkeleton = () => (
     Array.from({ length: 2 }).map((_, i) => (
@@ -52,54 +59,47 @@ export function Vaults() {
     <Card>
       <CardHeader>
         <CardTitle>Vaults</CardTitle>
-        <CardDescription>Your balances in Raindex vaults.</CardDescription>
+        <CardDescription>Your balances in yield-generating vaults.</CardDescription>
       </CardHeader>
       <CardContent className="grid gap-6">
         {loading ? (
             renderSkeleton()
-        ) : error ? (
-            <div className="text-red-500 text-center">{error}</div>
         ) : (
-        vaults.map((vault, index) => {
-          // Placeholder for APY and name until available from SDK
-          const vaultImage = getImage(vault.token.symbol === 'WETH' ? '4' : '6');
-
-          return (
-            <div key={vault.id}>
-              <div className="grid grid-cols-2 md:grid-cols-4 items-center gap-4">
-                <div className="flex items-center gap-4">
-                  <Image
-                    src={vaultImage.imageUrl}
-                    alt={`${vault.token.symbol} logo`}
-                    width={40}
-                    height={40}
-                    className="rounded-full"
-                    data-ai-hint={vaultImage.imageHint}
-                  />
-                  <div>
-                    <p className="font-semibold">{vault.token.label} Vault</p>
-                    <p className="text-sm text-muted-foreground">{vault.token.symbol}</p>
-                  </div>
-                </div>
-                <div className="text-left md:text-center">
-                  <p className="text-sm text-muted-foreground">Balance</p>
-                  <p className="font-mono font-semibold">
-                    ${parseFloat(vault.balance.formattedBalance).toLocaleString()}
-                  </p>
-                </div>
-                <div className="text-left md:text-center">
-                  <p className="text-sm text-muted-foreground">APY</p>
-                  <p className="font-semibold text-success">N/A</p>
-                </div>
-                <div className="flex gap-2 justify-end">
-                  <Button variant="outline">Deposit</Button>
-                  <Button variant="secondary">Withdraw</Button>
+        vaultsData.map((vault, index) => (
+          <div key={vault.id}>
+            <div className="grid grid-cols-2 md:grid-cols-4 items-center gap-4">
+              <div className="flex items-center gap-4">
+                <Image
+                  src={vault.image.imageUrl}
+                  alt={`${vault.token} logo`}
+                  width={40}
+                  height={40}
+                  className="rounded-full"
+                  data-ai-hint={vault.image.imageHint}
+                />
+                <div>
+                  <p className="font-semibold">{vault.name}</p>
+                  <p className="text-sm text-muted-foreground">{vault.token}</p>
                 </div>
               </div>
-              {index < vaults.length - 1 && <Separator className="mt-6" />}
+              <div className="text-left md:text-center">
+                <p className="text-sm text-muted-foreground">Balance</p>
+                <p className="font-mono font-semibold">
+                  ${vault.balance.toLocaleString()}
+                </p>
+              </div>
+              <div className="text-left md:text-center">
+                <p className="text-sm text-muted-foreground">APY</p>
+                <p className="font-semibold text-success">{vault.apy}%</p>
+              </div>
+              <div className="flex gap-2 justify-end">
+                <Button variant="outline">Deposit</Button>
+                <Button variant="secondary">Withdraw</Button>
+              </div>
             </div>
-          )
-        }))}
+            {index < vaultsData.length - 1 && <Separator className="mt-6" />}
+          </div>
+        )))}
       </CardContent>
     </Card>
   );

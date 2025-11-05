@@ -1,5 +1,3 @@
-import type { RaindexOrder, RaindexVault } from "@rainlanguage/orderbook";
-
 export type ImagePlaceholder = {
   id: string;
   description: string;
@@ -23,17 +21,20 @@ export type Position = {
   value: number;
 };
 
-export type ActiveOrder = RaindexOrder & {
-  // Add any additional properties if needed, for now we extend the SDK type
-  // For example, we might want to add a `type` property if the SDK doesn't provide it
+export type ActiveOrder = {
+  id: string;
+  symbol: string;
   type: "Buy" | "Sell";
+  amount: number;
+  price: number;
+  image: ImagePlaceholder;
 };
 
-
-export type Vault = RaindexVault & {
-  // Extend with properties from our original Vault type if they are not in RaindexVault
+export type Vault = {
+  id: string;
   name: string;
   token: string;
   image: ImagePlaceholder;
+  balance: number;
   apy: number;
 };

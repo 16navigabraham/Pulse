@@ -3,6 +3,7 @@ import type {
   Position,
   Vault,
   ImagePlaceholder,
+  ActiveOrder,
 } from "@/lib/types";
 import placeholderJson from "./placeholder-images.json";
 
@@ -78,7 +79,7 @@ export const positionsData: Position[] = [
   },
 ];
 
-export const vaultsData: Omit<Vault, keyof import('@rainlanguage/orderbook').RaindexVault> & {id: string}[] = [
+export const vaultsData: Vault[] = [
   {
     id: "v1",
     name: "USDC Yield Vault",
